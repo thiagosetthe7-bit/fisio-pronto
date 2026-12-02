@@ -415,7 +415,7 @@ function translate(x){track.style.animation='none';track.style.transform='transl
 carousel.addEventListener('pointerdown',function(e){
 if(e.target.closest('.gallery-card')){}
 down=true;moved=false;startX=e.clientX;
-var m=track.style.transform.match(/-?\d+(?:\.\d+)?/);baseX=m?Number(m[0]):0;
+var matrix=getComputedStyle(track).transform;var values=matrix&&matrix!=='none'?matrix.match(/matrix\(([^)]+)\)/):null;baseX=values?Number(values[1].split(',')[4]):0;
 carousel.classList.add('is-dragging');carousel.setPointerCapture(e.pointerId);
 });
 carousel.addEventListener('pointermove',function(e){
@@ -425,7 +425,7 @@ var width=group.scrollWidth+18;var x=baseX+dx;
 if(x>0)x-=width;if(x<-width)x+=width;
 translate(x);
 });
-function end(){if(!down)return;down=false;carousel.classList.remove('is-dragging');carousel.dataset.dragged=moved?'1':'0';if(moved)setTimeout(function(){carousel.dataset.dragged='0'},80)}
+function end(){if(!down)return;down=false;carousel.classList.remove('is-dragging');carousel.dataset.dragged=moved?'1':'0';if(moved){setTimeout(function(){carousel.dataset.dragged='0';track.style.transform='';track.style.animation=''},100)}}
 carousel.addEventListener('pointerup',end);carousel.addEventListener('pointercancel',end);
 })();
 </script>
