@@ -61,7 +61,7 @@ header .btn{padding:11px 18px;font-size:14px;background:var(--navy);color:#fff;b
 .tab[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
 .panel{display:none;grid-template-columns:260px 1fr;gap:32px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
 .panel.on{display:grid}
-.panel .pg{aspect-ratio:3/4;max-width:260px}
+.panel .pg{aspect-ratio:3/4;max-width:260px;padding:0;overflow:hidden;display:block;background:#fff}\n.panel .pg img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px}
 .panel .n{font-size:44px;font-weight:800;color:var(--g);line-height:1}
 .list{display:grid;gap:10px;margin-top:28px}
 .row{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
@@ -167,14 +167,12 @@ section{padding:52px 0}
 <button class="tab" role="tab" aria-selected="false" data-i="1">Fichas de avaliação</button>
 <button class="tab" role="tab" aria-selected="false" data-i="2">Sequências de reabilitação</button>
 <button class="tab" role="tab" aria-selected="false" data-i="3">Mapas anatômicos</button>
-<button class="tab" role="tab" aria-selected="false" data-i="4">Mobilidade e alongamento</button>
 </div>
-<div class="panel on"><div class="pg"><b></b><s></s><s></s><s></s><em></em></div><div><div class="n">100</div><h3>Planilhas de exercícios</h3><p class="sub">Para consultar e usar na hora de montar a prescrição.</p></div></div>
-<div class="panel"><div class="pg"><b></b><s></s><s></s><s></s><em></em></div><div><div class="n">50</div><h3>Fichas de avaliação e evolução</h3><p class="sub">Para registrar a avaliação e acompanhar cada paciente.</p></div></div>
-<div class="panel"><div class="pg"><b></b><s></s><s></s><s></s><em></em></div><div><div class="n">50</div><h3>Sequências de reabilitação</h3><p class="sub">Organizadas por fases, para planejar a progressão.</p></div></div>
-<div class="panel"><div class="pg"><b></b><s></s><s></s><s></s><em></em></div><div><div class="n">50</div><h3>Mapas anatômicos ilustrados</h3><p class="sub">Para explicar a região tratada de forma visual.</p></div></div>
-<div class="panel"><div class="pg"><b></b><s></s><s></s><s></s><em></em></div><div><div class="n">50</div><h3>Mobilidade e alongamento</h3><p class="sub">Para complementar o plano do paciente.</p></div></div>
-<p class="micro">Na página final, estes espaços recebem prints reais e nítidos dos seus PDFs.</p>
+<div class="panel on"><div class="pg"><img src="/public/imagens/planilha.webp" alt="Prévia real das planilhas de exercícios de fisioterapia"></div><div><div class="n">100</div><h3>Planilhas de exercícios</h3><p class="sub">Para consultar e usar na hora de montar a prescrição.</p></div></div>
+<div class="panel"><div class="pg"><img src="/public/imagens/fichas.webp" alt="Prévia real das fichas de avaliação e evolução"></div><div><div class="n">50</div><h3>Fichas de avaliação e evolução</h3><p class="sub">Para registrar a avaliação e acompanhar cada paciente.</p></div></div>
+<div class="panel"><div class="pg"><img src="/public/imagens/sequencia.webp" alt="Prévia real das sequências de reabilitação por fases"></div><div><div class="n">50</div><h3>Sequências de reabilitação</h3><p class="sub">Organizadas por fases, para planejar a progressão.</p></div></div>
+<div class="panel"><div class="pg"><img src="/public/imagens/mapas.webp" alt="Prévia real dos mapas anatômicos ilustrados"></div><div><div class="n">50</div><h3>Mapas anatômicos ilustrados</h3><p class="sub">Para explicar a região tratada de forma visual.</p></div></div>
+
 <p style="margin-top:22px"><a class="btn" href="#oferta">Quero conhecer a biblioteca</a></p>
 </div>
 </section>
