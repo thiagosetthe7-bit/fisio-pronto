@@ -204,6 +204,29 @@ section{padding:52px 0}
   .hero-trust svg{width:13px;height:13px}
 }
 
+
+/* Janela da oferta: valores de referência, clareza de preço e copy */
+.offer>div:first-child>h2{font-size:clamp(25px,3vw,32px);margin-bottom:16px}
+.offer-subheadline{font-size:15px;line-height:1.45;color:var(--mut);margin:12px 0 20px}
+.offer-values-label{font-size:12px;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:var(--mut);margin:0 0 8px}
+.offer-items{margin:8px 0 16px;gap:9px}
+.offer-items li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:14px;line-height:1.3}
+.offer-items li::before{top:2px}
+.offer-items li>span{display:block;flex:1}
+.offer-items li small{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-top:2px}
+.offer-items li strong{white-space:nowrap;color:var(--ink);font-size:14px}
+.offer-total{font-weight:800;color:#c62828;margin:0 0 8px;font-size:16px}
+.offer-total s{text-decoration-thickness:2px}
+.price-box .price{font-size:clamp(58px,6vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1.02;font-family:Arial,Helvetica,sans-serif}
+.price-box .price small{font-size:.36em;font-weight:500;vertical-align:middle;margin-right:3px}
+.offer-installments{font-size:16px;font-weight:600;margin:6px 0 8px;color:var(--ink)}
+.offer-payment-note{margin:0;color:var(--mut);font-size:13px}
+@media(max-width:820px){
+ .offer>div:first-child>h2{font-size:27px}
+ .offer-items li{font-size:13px}
+ .offer-items li strong{font-size:13px}
+ .price-box .price{font-size:68px}
+}
 </style>
 </head>
 <body>
@@ -323,7 +346,7 @@ section{padding:52px 0}
 <div class="w">
 <div class="offer">
 <div>
-<h2>Sua biblioteca FISIO PRONTO <span class="g">completa.</span></h2>
+<h2>Uma biblioteca completa para deixar sua rotina clínica mais prática.</h2>
 <div class="dev offer-preview"><div class="scr">
 <div class="bar"><i></i>FISIO PRONTO · Biblioteca</div>
 <div class="grid">
@@ -334,21 +357,24 @@ section{padding:52px 0}
 <div class="pg"><img src="/public/imagens/sequencia.webp" alt="Sequências de reabilitação por fases"></div>
 <div class="pg"><img src="/public/imagens/planilha.webp" alt="Planilha de exercícios de fisioterapia"></div>
 </div></div></div>
-<p class="cap">Prévia real de materiais da biblioteca FISIO PRONTO.</p>
-<p><strong>Você recebe:</strong></p>
-<ul class="ticks" style="margin-top:8px">
-<li>100 planilhas de exercícios</li>
-<li>50 fichas de avaliação e evolução</li>
-<li>50 sequências de reabilitação</li>
-<li>50 mapas anatômicos ilustrados</li>
-<li>50 exercícios de mobilidade e alongamento</li>
-<li>50 exercícios terapêuticos</li>
+<p class="cap offer-subheadline">Pare de começar do zero: tenha 350 materiais em PDF para consultar, selecionar e adaptar à necessidade de cada paciente.</p>
+<p><strong>O que está incluído na biblioteca:</strong></p>
+<p class="offer-values-label">Valores individuais de referência</p>
+<ul class="ticks offer-items">
+<li><span>100 planilhas de exercícios <small>Produto principal</small></span><strong>R$ 47,90</strong></li>
+<li><span>50 fichas de avaliação e evolução <small>Bônus 01</small></span><strong>R$ 16,00</strong></li>
+<li><span>50 sequências de reabilitação <small>Bônus 02</small></span><strong>R$ 16,00</strong></li>
+<li><span>50 mapas anatômicos ilustrados <small>Bônus 03</small></span><strong>R$ 16,00</strong></li>
+<li><span>50 exercícios de mobilidade e alongamento <small>Bônus 04</small></span><strong>R$ 16,00</strong></li>
+<li><span>50 exercícios terapêuticos <small>Bônus 05</small></span><strong>R$ 16,00</strong></li>
 </ul>
-<p class="micro">Tudo em PDF, com acesso digital pelo Google Drive.</p>
+<p class="micro">Todos os materiais em PDF, com acesso digital pelo Google Drive.</p>
 </div>
 <div class="price-box">
-<div class="price"><small>R$</small>19<small>,90</small></div>
-<p style="margin:0">Pagamento único. Sem mensalidade.</p>
+<p class="offer-total">Valor total: <s>R$ 127,90</s></p>
+<div class="price"><small>R$</small>19,90</div>
+<p class="offer-installments">ou 4x de R$ 5,88</p>
+<p class="offer-payment-note">Pagamento único. Sem mensalidade.</p>
 <a class="btn" href="https://pay.cakto.com.br/a8n299r_1400319" style="margin-top:14px">Quero acessar o FISIO PRONTO</a>
 <p class="micro">Acesso digital enviado após a confirmação do pagamento.</p>
 <strong class="g">7 dias de garantia</strong>
