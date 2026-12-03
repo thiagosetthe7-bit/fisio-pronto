@@ -75,7 +75,21 @@ section{padding:72px 0}
 .hero .pg{padding:0;overflow:hidden;display:block;background:#fff}
 .hero .pg img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px}
 .hero-art{width:100%;display:flex;align-items:center;justify-content:center}
-.hero-mockup{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;border-radius:18px;filter:drop-shadow(0 24px 34px rgba(15,42,68,.16))}
+.hero-book{width:100%;max-width:490px;margin:0 auto;position:relative;padding:12px 10px 58px}
+.book-shell{position:relative;width:100%;aspect-ratio: .82/1;max-height:560px;background:linear-gradient(105deg,#0b2034 0%,#173a5c 8%,#f5f0e5 9%,#fff 14%,#fff 92%,#d7d0c4 100%);border-radius:10px 18px 18px 10px;padding:12px 13px 12px 28px;box-shadow:0 28px 55px -22px rgba(15,42,68,.5),inset 7px 0 10px rgba(0,0,0,.16);perspective:1400px}
+.book-page{position:relative;width:100%;height:100%;background:#fff;border-radius:3px 10px 10px 3px;overflow:hidden;transform-origin:left center;box-shadow:inset 8px 0 12px rgba(15,42,68,.08),2px 2px 5px rgba(15,42,68,.12);transition:transform .42s cubic-bezier(.2,.75,.25,1),opacity .2s}
+.book-page.turn-next{transform:rotateY(-17deg);opacity:.75}
+.book-page.turn-prev{transform:rotateY(17deg);opacity:.75}
+.book-page img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
+.book-cover img{object-fit:cover}
+.book-spine{position:absolute;z-index:2;left:16px;top:12px;bottom:12px;width:13px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#071827,#244866 55%,#0b2034);box-shadow:2px 0 5px rgba(0,0,0,.18)}
+.book-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
+.book-arrow{width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;font:700 25px/1 Figtree, sans-serif;cursor:pointer;box-shadow:0 5px 14px rgba(15,42,68,.18);transition:transform .15s,background .15s}
+.book-arrow:hover{transform:translateY(-2px);background:var(--g)}
+.book-arrow:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.book-count{min-width:104px;text-align:center;color:var(--mut);font-size:14px;font-weight:700}
+.book-hint{text-align:center;color:var(--mut);font-size:13px;margin:9px 0 0}
+@media(max-width:820px){.hero-book{max-width:390px;padding:6px 8px 42px}.book-shell{max-height:470px}.book-controls{margin-top:12px}.book-arrow{width:42px;height:42px}}
 .offer-preview{max-width:620px;margin:20px 0 18px;padding:12px;border-radius:18px}
 .offer-preview .scr{padding:12px;gap:8px}
 .offer-preview .grid{gap:7px}
@@ -231,7 +245,20 @@ section{padding:52px 0}
 </div>
 </div>
 <div class="hero-art">
-<img class="hero-mockup" src="https://www.dropbox.com/scl/fi/qwi3q4kh4pov7tn0b74t2/Mockup-hero.png?rlkey=sgqh1g2p177woiwi447d7jcvi&raw=1" alt="Mockup principal da biblioteca digital FISIO PRONTO">
+<div class="hero-book" aria-label="Livro digital interativo FISIO PRONTO">
+<div class="book-shell">
+<div class="book-spine" aria-hidden="true"></div>
+<div class="book-page book-cover" id="bookPage">
+<img id="bookImage" src="/imagens/Capa%20Fisio%20Pronto.png" alt="Capa do livro digital FISIO PRONTO">
+</div>
+</div>
+<div class="book-controls" aria-label="Controles para folhear o livro">
+<button class="book-arrow" id="bookPrev" type="button" aria-label="Voltar página" disabled>‹</button>
+<span class="book-count" id="bookCount" aria-live="polite">Capa · 1 de 11</span>
+<button class="book-arrow" id="bookNext" type="button" aria-label="Avançar página">›</button>
+</div>
+<p class="book-hint">Use as setas para folhear e ver o material por dentro</p>
+</div>
 </div>
 </div>
 </section>
@@ -492,5 +519,54 @@ measure();
 raf=requestAnimationFrame(tick);
 })();
 </script>
+
+<script>
+(function(){
+var pages=[
+{src:'/imagens/Capa%20Fisio%20Pronto.png',alt:'Capa do livro digital FISIO PRONTO',label:'Capa',cover:true},
+{src:'/imagens/IMG%201.png',alt:'Página 1 do material FISIO PRONTO'},
+{src:'/imagens/IMG%202.png',alt:'Página 2 do material FISIO PRONTO'},
+{src:'/imagens/IMG%203.png',alt:'Página 3 do material FISIO PRONTO'},
+{src:'/imagens/IMG%204.png',alt:'Página 4 do material FISIO PRONTO'},
+{src:'/imagens/IMG%205.png',alt:'Página 5 do material FISIO PRONTO'},
+{src:'/imagens/IMG%206.png',alt:'Página 6 do material FISIO PRONTO'},
+{src:'/imagens/IMG%207.png',alt:'Página 7 do material FISIO PRONTO'},
+{src:'/imagens/IMG%208.png',alt:'Página 8 do material FISIO PRONTO'},
+{src:'/imagens/IMG%209.png',alt:'Página 9 do material FISIO PRONTO'},
+{src:'/imagens/IMG%2010.png',alt:'Página 10 do material FISIO PRONTO'}
+];
+var image=document.getElementById('bookImage'),page=document.getElementById('bookPage');
+var count=document.getElementById('bookCount'),prev=document.getElementById('bookPrev'),next=document.getElementById('bookNext');
+if(!image||!page||!count||!prev||!next)return;
+var current=0,busy=false;
+function render(direction){
+if(busy)return;
+busy=true;
+page.classList.add(direction==='next'?'turn-next':'turn-prev');
+window.setTimeout(function(){
+current=Math.max(0,Math.min(pages.length-1,current+(direction==='next'?1:-1)));
+var item=pages[current];
+image.src=item.src;image.alt=item.alt;
+page.classList.toggle('book-cover',!!item.cover);
+count.textContent=(item.label||'Página')+' · '+(current+1)+' de '+pages.length;
+prev.disabled=current===0;next.disabled=current===pages.length-1;
+page.classList.remove('turn-next','turn-prev');
+busy=false;
+},190);
+}
+prev.addEventListener('click',function(){render('prev')});
+next.addEventListener('click',function(){render('next')});
+document.addEventListener('keydown',function(e){
+if(e.altKey||e.ctrlKey||e.metaKey)return;
+var book=document.querySelector('.hero-book');
+if(!book)return;
+var r=book.getBoundingClientRect();
+if(r.bottom<0||r.top>window.innerHeight)return;
+if(e.key==='ArrowRight')render('next');
+if(e.key==='ArrowLeft')render('prev');
+});
+})();
+</script>
+
 </body>
 </html>
