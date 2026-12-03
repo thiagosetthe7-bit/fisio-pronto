@@ -92,10 +92,11 @@ section{padding:72px 0}
 .panel .pg img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px}
 .panel .n{font-size:44px;font-weight:800;color:var(--g);line-height:1}
 .list{display:grid;gap:10px;margin-top:28px}
-.row{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .row .n{font-size:30px;font-weight:800;color:var(--g);text-align:center}
 .row small{display:block;color:var(--mut);font-weight:600;font-size:13px}
 .row strong{font-size:18px;display:block}
+.row .ref-value{font-size:inherit;font-weight:inherit;color:var(--mut);text-align:right;white-space:nowrap}
 .row span{color:var(--mut);font-size:15px}
 .row.main{border:2px solid var(--g)}
 .total{display:flex;justify-content:space-between;background:var(--navy);color:#fff;border-radius:14px;padding:18px 22px;font-weight:800}
@@ -266,13 +267,13 @@ section{padding:52px 0}
 <h2>100 planilhas principais + <span class="g">250 materiais complementares.</span></h2>
 <p class="sub">Uma biblioteca digital com 350 materiais em PDF.</p>
 <div class="list">
-<div class="row main"><div class="n">100</div><div><small>Produto principal</small><strong>Planilhas de Exercícios de Fisioterapia</strong><span>Para montar prescrições sem começar do zero.</span></div></div>
-<div class="row"><div class="n">50</div><div><small>Bônus 01</small><strong>Fichas de Avaliação e Evolução</strong><span>Para registrar e acompanhar cada paciente.</span></div></div>
-<div class="row"><div class="n">50</div><div><small>Bônus 02</small><strong>Sequências de Reabilitação por Fases</strong><span>Para organizar a progressão do atendimento.</span></div></div>
-<div class="row"><div class="n">50</div><div><small>Bônus 03</small><strong>Mapas Anatômicos Ilustrados</strong><span>Para mostrar ao paciente o que está sendo tratado.</span></div></div>
-<div class="row"><div class="n">50</div><div><small>Bônus 04</small><strong>Exercícios de Mobilidade e Alongamento</strong><span>Para complementar o plano com exercícios de apoio.</span></div></div>
-<div class="row"><div class="n">50</div><div><small>Bônus 05</small><strong>Exercícios Terapêuticos</strong><span>Para ampliar seu repertório de consulta.</span></div></div>
-<div class="total">Total: 350 materiais digitais<span>350</span></div>
+<div class="row main"><div class="n">100</div><div><small>Produto principal</small><strong>Planilhas de Exercícios de Fisioterapia</strong><span>Para montar prescrições sem começar do zero.</span></div><span class="ref-value">R$ 47,90</span></div>
+<div class="row"><div class="n">50</div><div><small>Bônus 01</small><strong>Fichas de Avaliação e Evolução</strong><span>Para registrar e acompanhar cada paciente.</span></div><span class="ref-value">R$ 16,00</span></div>
+<div class="row"><div class="n">50</div><div><small>Bônus 02</small><strong>Sequências de Reabilitação por Fases</strong><span>Para organizar a progressão do atendimento.</span></div><span class="ref-value">R$ 16,00</span></div>
+<div class="row"><div class="n">50</div><div><small>Bônus 03</small><strong>Mapas Anatômicos Ilustrados</strong><span>Para mostrar ao paciente o que está sendo tratado.</span></div><span class="ref-value">R$ 16,00</span></div>
+<div class="row"><div class="n">50</div><div><small>Bônus 04</small><strong>Exercícios de Mobilidade e Alongamento</strong><span>Para complementar o plano com exercícios de apoio.</span></div><span class="ref-value">R$ 16,00</span></div>
+<div class="row"><div class="n">50</div><div><small>Bônus 05</small><strong>Exercícios Terapêuticos</strong><span>Para ampliar seu repertório de consulta.</span></div><span class="ref-value">R$ 16,00</span></div>
+<div class="total">Total: 350 materiais digitais<span>R$ 127,90</span></div>
 </div>
 </div>
 </section>
