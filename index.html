@@ -74,23 +74,39 @@ section{padding:72px 0}
 .pg em{margin-top:auto;height:30%;border-radius:5px;background:var(--tint)}
 .hero .pg{padding:0;overflow:hidden;display:block;background:#fff}
 .hero .pg img{display:block;width:100%;height:100%;object-fit:contain;border-radius:7px}
-.hero-art{width:100%;display:flex;align-items:center;justify-content:center}
-.hero-book{width:100%;max-width:490px;margin:0 auto;position:relative;padding:12px 10px 58px}
-.book-shell{position:relative;width:100%;aspect-ratio: .82/1;max-height:560px;background:linear-gradient(105deg,#0b2034 0%,#173a5c 8%,#f5f0e5 9%,#fff 14%,#fff 92%,#d7d0c4 100%);border-radius:10px 18px 18px 10px;padding:12px 13px 12px 28px;box-shadow:0 28px 55px -22px rgba(15,42,68,.5),inset 7px 0 10px rgba(0,0,0,.16);perspective:1400px}
-.book-page{position:relative;width:100%;height:100%;background:#fff;border-radius:3px 10px 10px 3px;overflow:hidden;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;box-shadow:inset 8px 0 12px rgba(15,42,68,.08),2px 2px 5px rgba(15,42,68,.12);transition:transform .28s cubic-bezier(.45,0,.55,1),opacity .28s;touch-action:pan-y;cursor:grab}
+.hero-art{width:100%;display:flex;align-items:center;justify-content:center;min-width:0}
+.hero-book{width:100%;max-width:390px;margin:0 auto;position:relative;padding:0 34px 24px}
+.book-page{position:relative;width:100%;height:auto;aspect-ratio: .82/1;overflow:hidden;transform:none!important;background:transparent;box-shadow:none;border:0;border-radius:0;transition:opacity .18s,transform .18s;touch-action:pan-y;cursor:grab}
 .book-page:active{cursor:grabbing}
-.book-page.turn-next{transform:rotateY(-88deg);opacity:.82;box-shadow:inset -10px 0 16px rgba(15,42,68,.16),2px 2px 5px rgba(15,42,68,.12)}
-.book-page.turn-prev{transform-origin:right center;transform:rotateY(88deg);opacity:.82;box-shadow:inset 10px 0 16px rgba(15,42,68,.16),2px 2px 5px rgba(15,42,68,.12)}
-.book-page img{display:block;width:100%;height:100%;object-fit:contain;background:#fff}
-.book-cover img{object-fit:cover}
-.book-spine{position:absolute;z-index:2;left:16px;top:12px;bottom:12px;width:13px;border-radius:5px 0 0 5px;background:linear-gradient(90deg,#071827,#244866 55%,#0b2034);box-shadow:2px 0 5px rgba(0,0,0,.18)}
-.book-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:16px}
-.book-arrow{width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;font:700 25px/1 Figtree, sans-serif;cursor:pointer;box-shadow:0 5px 14px rgba(15,42,68,.18);transition:transform .15s,background .15s}
-.book-arrow:hover{transform:translateY(-2px);background:var(--g)}
-.book-arrow:disabled{opacity:.35;cursor:not-allowed;transform:none}
-.book-count{min-width:104px;text-align:center;color:var(--mut);font-size:14px;font-weight:700}
-.book-hint{text-align:center;color:var(--mut);font-size:13px;margin:9px 0 0}
-@media(max-width:820px){.hero-book{max-width:390px;padding:6px 8px 42px}.book-shell{max-height:470px}.book-controls{margin-top:12px}.book-arrow{width:42px;height:42px}}
+.book-page.turn-next{transform:translateX(-12px)!important;opacity:.35}
+.book-page.turn-prev{transform:translateX(12px)!important;opacity:.35}
+.book-page img{display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+.book-cover img{object-fit:contain}
+.book-arrow{position:absolute;z-index:3;top:46%;width:38px;height:38px;border:0;border-radius:50%;background:var(--navy);color:#fff;font:700 25px/1 Figtree,sans-serif;cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 12px rgba(15,42,68,.2);transition:transform .15s,background .15s}
+.book-arrow:hover{transform:scale(1.07);background:var(--g)}
+.book-arrow:disabled{opacity:.4;cursor:not-allowed}
+.book-arrow-prev{left:0}
+.book-arrow-next{right:0}
+.book-count{position:absolute;bottom:0;left:0;right:0;text-align:center;color:var(--mut);font-size:12px;font-weight:700}
+@media(max-width:820px){
+.hero{padding:26px 0 42px}
+.hero .w{grid-template-columns:1fr;gap:22px}
+.hero .w>div:first-child{text-align:center;max-width:620px;margin:0 auto}
+.hero h1{font-size:clamp(29px,7.2vw,40px);line-height:1.12;margin-bottom:12px}
+.hero .sub{font-size:16px;line-height:1.5;margin:0 auto 18px;max-width:36ch}
+.hero .tag{font-size:12px}
+.hero .btn{display:inline-block;max-width:100%;padding:16px 18px;font-size:14px;line-height:1.25}
+.hero-trust{justify-content:center;gap:8px 14px;font-size:12px}
+.hero-art{margin-top:2px}
+.hero-book{max-width:270px;padding:0 29px 22px}
+.book-page{aspect-ratio:.82/1}
+.book-arrow{width:34px;height:34px;top:45%}
+}
+@media(max-width:380px){
+.hero h1{font-size:28px}
+.hero-book{max-width:245px;padding-left:27px;padding-right:27px}
+.book-arrow{width:32px;height:32px}
+}
 .offer-preview{max-width:620px;margin:20px 0 18px;padding:12px;border-radius:18px}
 .offer-preview .scr{padding:12px;gap:8px}
 .offer-preview .grid{gap:7px}
@@ -233,11 +249,6 @@ section{padding:52px 0}
 <span class="tag">Biblioteca digital para fisioterapeutas</span>
 <h1>Mais tempo cuidando dos seus pacientes. <span class="g">Menos tempo montando prescrições.</span></h1>
 <p class="sub">Abra a biblioteca, escolha a planilha que combina com o caso e comece sem partir do zero: 350 materiais digitais em PDF.</p>
-<ul class="ticks">
-<li>100 planilhas de exercícios prontas para utilizar na prática clínica.</li>
-<li>250 materiais complementares para enriquecer suas orientações.</li>
-<li>Acesso imediato a uma biblioteca completa, organizada para sua rotina profissional.</li>
-</ul>
 <a class="btn" href="#dentro">Quero acessar a biblioteca · R$ 19,90</a>
 <div class="hero-trust" aria-label="Informações de segurança e acesso">
 <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra 100% segura</span>
@@ -246,19 +257,13 @@ section{padding:52px 0}
 </div>
 </div>
 <div class="hero-art">
-<div class="hero-book" aria-label="Livro digital interativo FISIO PRONTO">
-<div class="book-shell">
-<div class="book-spine" aria-hidden="true"></div>
-<div class="book-page book-cover" id="bookPage">
-<img id="bookImage" src="/public/imagens/Capa%20Fisio%20Pronto.png" alt="Capa do livro digital FISIO PRONTO">
+<div class="hero-book" aria-label="Prévia das imagens do material FISIO PRONTO">
+<div class="book-page" id="bookPage">
+<img id="bookImage" src="/public/imagens/Capa%20Fisio%20Pronto.png" alt="Capa do material FISIO PRONTO">
 </div>
-</div>
-<div class="book-controls" aria-label="Controles para folhear o livro">
-<button class="book-arrow" id="bookPrev" type="button" aria-label="Voltar página" disabled>‹</button>
+<button class="book-arrow book-arrow-prev" id="bookPrev" type="button" aria-label="Imagem anterior">‹</button>
+<button class="book-arrow book-arrow-next" id="bookNext" type="button" aria-label="Próxima imagem">›</button>
 <span class="book-count" id="bookCount" aria-live="polite">Capa · 1 de 11</span>
-<button class="book-arrow" id="bookNext" type="button" aria-label="Avançar página">›</button>
-</div>
-<p class="book-hint">Use as setas para folhear e ver o material por dentro</p>
 </div>
 </div>
 </div>
