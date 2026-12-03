@@ -265,6 +265,12 @@ section{padding:52px 0}
   .hero{padding-top:30px;padding-bottom:42px}
 }
 
+
+.offer-trust{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 22px;margin:14px 0 0;color:var(--mut);font-size:14px;font-weight:700}
+.offer-trust span{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.offer-trust svg{width:18px;height:18px;stroke:var(--g);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media(max-width:420px){.offer-trust{gap:8px 14px;font-size:13px}.offer-trust svg{width:16px;height:16px}}
+
 </style>
 </head>
 <body>
@@ -409,7 +415,10 @@ section{padding:52px 0}
 <p class="installments">ou 4x de R$ 5,88</p>
 <p style="margin:0">Pagamento único. Sem mensalidade.</p>
 <a class="btn" href="https://pay.cakto.com.br/a8n299r_1400319" style="margin-top:14px">Quero acessar o FISIO PRONTO</a>
-<p class="micro">Acesso imediato após a confirmação do pagamento.</p>
+<div class="offer-trust" aria-label="Compra segura e acesso imediato">
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Compra Segura</span>
+<span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-7z"/></svg>Acesso Imediato</span>
+</div>
 </div>
 
 </div>
